@@ -1,0 +1,16 @@
+name: First Run
+description: Find README commands that reference missing npm scripts.
+inputs:
+  directory:
+    description: Directory containing README.md and package.json, relative to the checkout.
+    required: false
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - name: Check documented scripts
+      shell: bash
+      env:
+        FIRST_RUN_DIRECTORY: ${{ inputs.directory }}
+        FIRST_RUN_ACTION_PATH: ${{ github.action_path }}
+      run: node "$FIRST_RUN_ACTION_PATH/src/check.cjs" "$FIRST_RUN_DIRECTORY"

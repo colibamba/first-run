@@ -1,0 +1,11 @@
+{
+  "name": "first-run-readme-check",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "check": "node src/check.cjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

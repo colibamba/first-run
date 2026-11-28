@@ -1,0 +1,7 @@
+{
+  "name": "first-run-example",
+  "private": true,
+  "scripts": {
+    "dev": "node hello.cjs"
+  }
+}
