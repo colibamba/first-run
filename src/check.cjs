@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const shellLanguages = new Set(['', 'sh', 'bash', 'shell', 'zsh', 'console', 'terminal']);
-const command = /^(?:\$\s+)?npm[ \t]+run(?:-script)?[ \t]+([A-Za-z0-9_][A-Za-z0-9_.:@/-]*)(?=\s|$)/;
+const command = /^(?:\$\s+)?(?:npm[ \t]+ci[ \t]*&&[ \t]*)?npm[ \t]+run(?:-script)?[ \t]+([A-Za-z0-9_][A-Za-z0-9_.:@/-]*)(?=\s|$)/;
 
 function findCommands(markdown) {
   const found = [];

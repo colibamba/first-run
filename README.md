@@ -45,11 +45,11 @@ jobs:
 - One `README.md` and `package.json` pair per run, with commands assumed to run from that package. Use the action twice for two packages with their own READMEs.
 - Simple `npm run` and `npm run-script` commands at the start of a shell example line or an inline code span. Shell examples may include a `$` prompt. Script arguments after the name are allowed.
 - Backtick and tilde fences labelled `sh`, `bash`, `shell`, `zsh`, `terminal` or `console`, and unlabelled fences. Single-backtick inline spans must fit on one line.
-- Other package managers, compound commands, quoted script names and changes of directory are outside the first version's scope. The check verifies script names only.
+- A leading `npm ci &&` is supported, as in `npm ci && npm run test`. Other compound commands, other package managers, quoted script names and changes of directory are outside the first version's scope. The check verifies script names only.
 - Exit codes are 0 for a completed check with no findings, 1 for missing scripts, and 2 for unreadable or invalid input. The summary reports how many commands were recognised, including zero.
 
 ## First contribution
 
-Try First Run against a README you maintain. If it misses a command or flags one that works, open an issue with the smallest Markdown example, the matching scripts object and the line you expect to be flagged. A good first feature is handling an install followed by a run on the same line. Add one passing and one failing example to `test/check.test.cjs` with your patch.
+Try First Run against a README you maintain. If it misses a command or flags one that works, open an issue with the smallest Markdown example, the matching scripts object and the line you expect to be flagged. Add one passing and one failing example to `test/check.test.cjs` with your patch.
 
 MIT licensed. The action uses GitHub's [composite action format](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action).
