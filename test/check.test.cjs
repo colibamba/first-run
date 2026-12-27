@@ -57,6 +57,26 @@ test('a script rename fails at the README line and a documentation fix restores 
   assert.equal(check(dir).status, 0);
 });
 
+test('checks a declared script after npm ci in a shell example', t => {
+  const dir = project(t, '~~~sh\n$ npm ci && npm run dev\n~~~', { scripts: { dev: 'node app' } });
+  const result = check(dir);
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /checked 1 npm script reference/);
+});
+
+test('reports the original line for a missing inline script after npm ci', t => {
+  const dir = project(t, '# Setup\n\nTry ' + tick + 'npm ci && npm run dev' + tick + '.', {});
+  const result = check(dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /README\.md:3: Missing npm script "dev"/);
+});
+
+test('keeps npm ci chains in the same package and respects optional scripts', () => {
+  const doc = ['~~~sh', 'npm ci && npm run dev --if-present', 'npm ci && npm run dev -w web',
+    'cd web && npm run dev', 'npm ci&&npm run-script build:web -- --workspace web', '~~~'];
+  assert.deepEqual(findCommands(doc.join('\n')), [{ name: 'build:web', line: 5 }]);
+});
+
 test('zero recognised commands is visible in the summary', t => {
   const dir = project(t, '# An empty example', {});
   const result = check(dir);
